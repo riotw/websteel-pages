@@ -1,6 +1,6 @@
 # Websteel
 
-Websteel is a free, browser-based keyboard driver and configurator for the **first-generation wired SteelSeries Apex Pro Mini**. It uses WebHID to communicate directly with your keyboard over USB. You can remap keys, adjust how far you press them before they register, edit macros and customize lighting without installing SteelSeries GG or running a local server.
+Websteel is a free, open-source keyboard driver and configurator for the **first-generation wired SteelSeries Apex Pro Mini**. It runs in your browser and uses WebHID to communicate directly with your keyboard over USB. You can remap keys, adjust how far you press them before they register, edit macros and customize lighting without installing SteelSeries GG or running a local server.
 
 [Open Websteel](https://riotw.github.io/websteel-pages/) · [View the source on GitHub](https://github.com/riotw/websteel-pages)
 
@@ -41,3 +41,7 @@ Linux users who get a permission error may need a udev rule for this device. Ins
 ```udev
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="161e", TAG+="uaccess"
 ```
+
+## License
+
+Websteel uses the [Zero-Clause BSD license (0BSD)](LICENSE). You can use, copy, modify, redistribute and sell the software. You do not need to give credit, include a license notice or publish your changes. The software comes without warranty.
