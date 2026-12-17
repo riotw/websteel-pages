@@ -3,7 +3,9 @@
 [Open Websteel](https://riotw.github.io/websteel-pages/) in desktop Chrome or Edge. Connect your keyboard over USB and configure it in the browser. No installation or local server is required.
 
 > [!WARNING]
-> **Use at your own risk.** Hardware testing is limited to **one wired SteelSeries Apex Pro Mini** (61-key ANSI, USB ID `1038:161e`) running **firmware 1.19.7**. This is an unofficial, reverse-engineered project with no affiliation with SteelSeries. Saving can corrupt or overwrite onboard profiles. Other devices, layouts and firmware versions are untested. Export a backup before editing.
+> **Websteel is fully AI-generated. Use it at your own risk.** This unofficial, reverse-engineered project is unaffiliated with SteelSeries.
+>
+> Hardware testing was limited to **one first-generation wired SteelSeries Apex Pro Mini** (61-key ANSI, USB ID `1038:161e`) running **firmware 1.19.7**. **Gen 3 is untested and likely incompatible.** Other layouts and firmware versions are untested. Saving can corrupt or overwrite onboard profiles. Export a backup before editing.
 
 ## Getting started
 
@@ -21,7 +23,7 @@
 
 ## Privacy and compatibility
 
-WebHID communicates directly with the keyboard. The app does not upload profiles or macros. Unsaved profile edits are temporary. Browser storage can contain preferences and backups. Keep exported files private because they can contain recorded keystrokes. Settings saved on localhost do not transfer automatically to the hosted site.
+WebHID communicates directly with the keyboard. The app does not upload profiles or macros. Unsaved profile edits are temporary. Before writing, Websteel keeps the latest backup for each slot in this browser. Saving never downloads a file. To get a file, choose **Export .bin**, **Export draft** or **Download last backup**. Keep exported files private because they can contain recorded keystrokes. Settings saved on localhost do not transfer automatically to the hosted site.
 
 Linux users who get a permission error may need a udev rule for this device. Install the following in a local udev rules file, reload the rules and reconnect the keyboard.
 

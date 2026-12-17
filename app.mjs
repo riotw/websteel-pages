@@ -320,11 +320,13 @@ function unpaired() {
     .querySelectorAll('[data-draft]')
     .forEach(
       (btn) =>
-        (btn.onclick = () => download(profiles[+btn.dataset.draft], 'draft', +btn.dataset.draft)),
+        (btn.onclick = (event) =>
+          download(event, profiles[+btn.dataset.draft], 'draft', +btn.dataset.draft)),
     )
 }
 
-function download(b, suffix = 'profile', index = slot) {
+function download(event, b, suffix = 'profile', index = slot) {
+  if (!event.isTrusted || event.type !== 'click') return
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([seal(b.slice())]))
   a.download = 'apex-slot' + (index + 1) + '-' + suffix + '-' + Date.now() + '.bin'
@@ -336,7 +338,7 @@ click('#save', () => {
   if (!dirty()) return
   modal(
     'Write to keyboard?',
-    `<p>Use at your own risk. Tested on one wired Apex Pro Mini with firmware 1.19.7. This replaces and activates slot ${slot + 1} (${esc(nameOf(originals[slot]))}). A backup will download first. Keep the keyboard plugged in.</p><button id="write" class="primary">Write slot ${slot + 1}</button>`,
+    `<p>Use at your own risk. Tested on one first-generation wired Apex Pro Mini with firmware 1.19.7. This replaces and activates slot ${slot + 1} (${esc(nameOf(originals[slot]))}). A backup will be stored in this browser. You can download it later from Profiles. Keep the keyboard plugged in.</p><button id="write" class="primary">Write slot ${slot + 1}</button>`,
   )
   click('#write', () =>
     run(async () => {
@@ -347,7 +349,6 @@ click('#save', () => {
       await navigator.locks.request('websteel-save', () =>
         device.save(slot, b, originals[slot], (current) => {
           localStorage.setItem('websteel-backup-' + slot, JSON.stringify([...current]))
-          download(current, 'backup')
         }),
       )
       originals[slot] = b
@@ -389,11 +390,13 @@ click('#profiles', () => {
       $('#error').textContent = e.message
     }
   })
-  click('#export', () => download(blob()))
+  click('#export', (event) => download(event, blob()))
   const backup = localStorage.getItem('websteel-backup-' + slot)
   if (backup) {
     $('#backup').hidden = false
-    click('#backup', () => download(check(new Uint8Array(JSON.parse(backup))), 'backup'))
+    click('#backup', (event) =>
+      download(event, check(new Uint8Array(JSON.parse(backup))), 'backup'),
+    )
   }
   click('#import', () => $('#file').click())
   $('#file').onchange = async (e) => {
