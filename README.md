@@ -49,7 +49,7 @@ SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="161e", TAG+="ua
 Websteel's protocol support comes from reverse engineering the keyboard's USB traffic:
 
 1. **Capture.** A Windows 11 virtual machine ran SteelSeries GG with the keyboard attached through USB passthrough. Wireshark captured the USB traffic between GG and the keyboard while each setting was changed.
-2. **Reverse engineering.** Claude Opus 5.5 decoded the captures into the protocol spec and the tools that read and write profiles from Linux.
+2. **Reverse engineering.** Claude Opus 5.5 decoded the captures into the [protocol spec](PROTOCOL.md) that Websteel is built on.
 3. **Interface and README.** GPT-6.2 Astra built the WebHID interface and wrote this README.
 
 From start to finish, the whole project took about three hours.
