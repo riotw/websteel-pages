@@ -468,7 +468,7 @@ html('#help', icon('help') + ' Setup and help')
 click('#help', () =>
   modal(
     'Using Websteel',
-    `<p>Connect the wired Apex Pro Mini in desktop Chrome or Edge and choose it in the USB prompt. Close GG first. Linux users may need the hidraw rule in the README.</p>
+    `<p>Connect the wired Apex Pro Mini in desktop Chrome or Edge and choose it in the USB prompt. If pairing fails and SteelSeries GG is running, quit it and try again. It may already be using the keyboard. Linux users may need the hidraw rule in the README.</p>
 <p>Drag over keys to select a group. In Multi-select, start a drag on a selected key to subtract keys. Click a selection chip to remove that key. Shift-click isolates one key. Controls show the first selected key when values differ. Changes apply to the selection.</p>
 <p>Choose a profile to edit and activate it separately. Save writes and activates that slot.</p>
 <p>A green dot marks the active profile. Fn+Z normally cycles profiles. Each slot remembers its own lighting in this browser. Lighting and Rapid Tap enable are temporary. Activate a profile to clear live previews. Custom macro playback is experimental.</p>`,
