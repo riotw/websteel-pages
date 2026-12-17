@@ -44,6 +44,14 @@ Linux users who get a permission error may need a udev rule for this device. Ins
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1038", ATTRS{idProduct}=="161e", TAG+="uaccess"
 ```
 
+## How it was made
+
+Websteel's protocol support comes from reverse engineering the keyboard's USB traffic:
+
+1. **Capture.** A Windows 11 virtual machine ran SteelSeries GG with the keyboard attached through USB passthrough. Wireshark captured the USB traffic between GG and the keyboard while each setting was changed.
+2. **Reverse engineering.** Claude Opus 5.5 decoded the captures into the protocol spec and the tools that read and write profiles from Linux.
+3. **Interface and README.** Astra 6.2 built the WebHID interface and wrote this README.
+
 ## License
 
 Websteel uses the [Zero-Clause BSD license (0BSD)](LICENSE). You can use, copy, modify, redistribute and sell the software. You do not need to give credit, include a license notice or publish your changes. The software comes without warranty.
