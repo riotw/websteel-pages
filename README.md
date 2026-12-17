@@ -21,7 +21,7 @@
 
 ## Privacy and compatibility
 
-WebHID communicates directly with the keyboard. The app does not upload profiles or macros. Browser storage can contain drafts, preferences and backups. Keep exported files private because they can contain recorded keystrokes. Settings saved on localhost do not transfer automatically to the hosted site.
+WebHID communicates directly with the keyboard. The app does not upload profiles or macros. Unsaved profile edits are temporary. Browser storage can contain preferences and backups. Keep exported files private because they can contain recorded keystrokes. Settings saved on localhost do not transfer automatically to the hosted site.
 
 Linux users who get a permission error may need a udev rule for this device. Install the following in a local udev rules file, reload the rules and reconnect the keyboard.
 
