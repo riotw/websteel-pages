@@ -9,6 +9,8 @@ Websteel is a free, open-source keyboard driver and configurator for the **first
 >
 > Hardware testing covers **one first-generation wired Apex Pro Mini** (61-key ANSI, USB ID `1038:161e`) running **firmware 1.19.7**. **Gen 3 is untested and likely incompatible.** Other layouts and firmware versions are untested. Saving can overwrite or corrupt onboard profiles. Back up each profile before editing it.
 
+![Websteel Actuation tab with WASD selected at 0.5 mm and Rapid Trigger enabled on a sample Gaming profile](docs/websteel.png)
+
 ## Getting started
 
 1. **Connect your keyboard.** Plug it into your computer over USB and [open Websteel](https://riotw.github.io/websteel-pages/) in desktop Chrome or Edge.
