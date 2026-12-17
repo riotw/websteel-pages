@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080808" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 30'%3E%3Cpath fill='%23ff6020' d='M0 4h9l2 13 7-13h8l2 13 6-13h8L30 27h-9l-2-12-6 12H4z'/%3E%3C/svg%3E"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Websteel · Apex Pro Mini</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="side">
+      <strong class="brand"
+        ><svg viewBox="0 0 42 30">
+          <path fill="#ff591d" d="M0 4h9l2 13 7-13h8l2 13 6-13h8L30 27h-9l-2-12-6 12H4z" /></svg
+        >Websteel</strong
+      >
+      <div class="caption">Configure</div>
+      <nav></nav>
+      <div class="caption" id="slotTitle">Profiles</div>
+      <div id="slots"></div>
+      <div class="prefs">
+        <div class="caption">Appearance</div>
+        <label>Dark mode<input class="switch" id="theme" type="checkbox" checked /></label>
+        <label>Key details<input class="switch" id="legends" type="checkbox" checked /></label>
+        <button id="help">Setup and help</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="pairing">
+      <div class="pair-content">
+        <div class="pair-title">
+          <div id="pair-icon"></div>
+          <h1>Keyboard connection</h1>
+        </div>
+        <div class="pair-body">
+          <strong>SteelSeries Apex Pro Mini</strong>
+          <p>
+            Connect the wired keyboard by USB, then select it in the browser’s device list to load
+            your profiles.
+          </p>
+          <p>
+            <b>Use at your own risk.</b> This unofficial tool has only been tested on one wired
+            Apex Pro Mini with firmware 1.19.7. Saving can overwrite profiles. Export a backup first.
+          </p>
+          <small id="pairMessage" role="status"></small>
+          <div id="drafts" class="group"></div>
+        </div>
+        <div class="pair-actions">
+          <button id="pairDevice" class="primary">Pair keyboard</button>
+        </div>
+      </div>
+    </div>
+    <div id="workspace" hidden>
+      <div class="line title">
+        <div>
+          <div class="line">
+            <h1>Apex Pro Mini</h1>
+            <span id="status"></span>
+          </div>
+          <small id="details"></small>
+        </div>
+        <div class="line actions">
+          <button id="connect"></button><button id="profiles"></button
+          ><button id="save" class="primary"></button>
+        </div>
+      </div>
+
+      <div id="activeBar" class="line">
+        <div class="group">
+          <strong id="activeName" role="status"></strong><small id="activeHint"></small>
+        </div>
+        <button id="activateSelected"></button>
+      </div>
+      <div class="line page">
+        <h2 id="page"></h2>
+        <div id="layers" class="group"></div>
+      </div>
+      <section id="stage">
+        <div id="scroll"><div id="board"></div></div>
+        <div class="line tools">
+          <div id="selection" class="line" aria-live="polite"></div>
+          <div class="line">
+            <button id="zoom" aria-pressed="false">Enlarge keys</button
+            ><button id="multi" aria-pressed="false">Multi-select</button
+            ><button id="wasd" title="Select movement keys">WASD</button
+            ><button id="all">Select all</button><button id="clear">Clear</button>
+          </div>
+        </div>
+      </section>
+      <div id="panel"></div>
+      <footer class="line">
+        <span id="state"></span>
+        <div class="line">
+          <button id="defaults">Reset to defaults</button><button id="undo">Discard changes</button
+          ><button id="preview">Preview on keyboard</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+  <dialog>
+    <div class="line">
+      <h2></h2>
+      <button id="close" aria-label="Close" title="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+    </div>
+    <div id="modal"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.mjs"></script>
+</html>
